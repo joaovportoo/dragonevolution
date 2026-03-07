@@ -1,0 +1,53 @@
+--- lib/game/dragon_game.dart
++++ lib/game/dragon_game.dart
+@@ -362,35 +362,25 @@
+ 
+ /// Background with stone floor and arena borders
+ class GameBackground extends Component with HasGameRef<DragonGame> {        
++  Sprite? bgSprite;
++
++  @override
++  Future<void> onLoad() async {
++    bgSprite = await gameRef.loadSprite('map_tile_grass.png');
++  }
++
+   @override
+   void render(Canvas canvas) {
+-    // Dark stone floor
+-    canvas.drawRect(
+-      Rect.fromLTWH(0, 0, DragonGame.worldWidth, DragonGame.worldHeight),   
+-      Paint()..color = const Color(0xFF0C0C0C),
+-    );
+-
+-    // Subtle grid (stone tiles)
+-    final gridPaint = Paint()
+-      ..color = const Color(0x06FFFFFF)
+-      ..strokeWidth = 1;
+-    const gridSize = 48.0;
+-    for (double x = 0; x <= DragonGame.worldWidth; x += gridSize) {
+-      canvas.drawLine(
+-        Offset(x, 0),
+-        Offset(x, DragonGame.worldHeight),
+-        gridPaint,
+-      );
+-    }
+-    for (double y = 0; y <= DragonGame.worldHeight; y += gridSize) {        
+-      canvas.drawLine(
+-        Offset(0, y),
+-        Offset(DragonGame.worldWidth, y),
+-        gridPaint,
+-      );
++    if (bgSprite != null) {
++      final tileSize = 128.0;
++      for (double x = 0; x < DragonGame.worldWidth; x += tileSize) {
++        for (double y = 0; y < DragonGame.worldHeight; y += tileSize) {
++          bgSprite!.render(canvas, position: Vector2(x, y), size: Vector2(tileSize, tileSize));
++        }
++      }
+     }
+ 
+-    // Arena border - thick dark stone
++    // Arena border
+     final borderPaint = Paint()
+       ..color = const Color(0xFF3A352E)
+       ..strokeWidth = 6

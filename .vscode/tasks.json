@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Flutter Run Chrome",
+			"type": "shell",
+			"command": "\"${env:USERPROFILE}\\flutter-sdk\\flutter\\bin\\flutter.bat\" run -d chrome",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Flutter Run (Chrome)",
+			"type": "shell",
+			"command": "\"C:\\Users\\Pedro Porto Osorio\\flutter-sdk\\flutter\\bin\\flutter.bat\" run -d chrome",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
